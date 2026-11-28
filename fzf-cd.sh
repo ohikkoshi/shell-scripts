@@ -15,7 +15,7 @@ function cd() {
 		local directories=$(echo ".." && fd -d 1 -H -I -t d -t l | sed 's|^\./||' | sort)
 		local dir="$(
 			printf '%s\n' "$directories" |
-				fzf --preview '
+				fzf --bind='tab:toggle-preview' --preview '
 				__cd_nxt="$(echo {})";
 				__cd_path="$(realpath -s "$(pwd)/${__cd_nxt}" 2>/dev/null || echo "$(pwd)/${__cd_nxt}")";
 				echo "$__cd_path";
