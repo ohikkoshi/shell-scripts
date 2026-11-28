@@ -12,23 +12,23 @@ APPLY=0
 HIST="${HISTFILE:-$HOME/.zsh_history}"
 
 while (($# > 0)); do
-	case "$1" in
-	--apply) APPLY=1 ;;
-	-f)
-		shift
-		HIST="$1"
-		;;
-	*)
-		echo "不明な引数: $1" >&2
-		exit 1
-		;;
-	esac
-	shift
+  case "$1" in
+  --apply) APPLY=1 ;;
+  -f)
+    shift
+    HIST="$1"
+    ;;
+  *)
+    echo "不明な引数: $1" >&2
+    exit 1
+    ;;
+  esac
+  shift
 done
 
 [[ -f "$HIST" ]] || {
-	echo "履歴ファイルが見つかりません: $HIST" >&2
-	exit 1
+  echo "履歴ファイルが見つかりません: $HIST" >&2
+  exit 1
 }
 
 TMP_OUT="$(mktemp)"
@@ -83,26 +83,26 @@ echo "削除対象   : $removed 件(最新の1件は残す)"
 echo
 
 if ((removed == 0)); then
-	echo "重複はありません。"
-	exit 0
+  echo "重複はありません。"
+  exit 0
 fi
 
 echo "--- 重複しているコマンド一覧(削除される件数が多い順) ---"
 awk -F'\t' '$1=="D"{cnt[$3]=$2} END{for(k in cnt) printf "%d\t%s\n", cnt[k], k}' "$TMP_DUP" |
-	sort -rn |
-	awk -F'\t' '{printf "%5d 件削除  %s\n", $1, $2}'
+  sort -rn |
+  awk -F'\t' '{printf "%5d 件削除  %s\n", $1, $2}'
 echo
 
 if ((APPLY == 0)); then
-	echo "[ドライラン] ファイルは変更していません。"
-	echo "実際に削除するには --apply を付けて再実行してください。"
-	exit 0
+  echo "[ドライラン] ファイルは変更していません。"
+  echo "実際に削除するには --apply を付けて再実行してください。"
+  exit 0
 fi
 
 BACKUP="${HIST}.bak.$(date +%Y%m%d-%H%M%S)"
 cp -p "$HIST" "$BACKUP" || {
-	echo "バックアップ失敗。中止します。" >&2
-	exit 1
+  echo "バックアップ失敗。中止します。" >&2
+  exit 1
 }
 echo "バックアップ: $BACKUP"
 
